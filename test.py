@@ -1,2 +1,6 @@
 print("hello world")
 print(input("who are you ?"))
+price_1 = int("11")
+price_2 = float("11")
+print(price_1)
+print(price_2)
