@@ -106,3 +106,73 @@ print(stu2 <= stu3) #结果：True
 stu2 = Student("笨笨",15)
 stu3 = Student("吉吉",18)
 print(stu2 == stu3) #结果：False
+
+# 演示面向对象封装思想中私有成员的使用
+# 井定义一个类,内含私行成员变量和私行成员方法
+class Phone:
+    __current_voltage= 0.1 #当前手机运行电压
+    def  __keep_single_core(self): #私有方法，只能在本类中使用
+        print("让CPU以单核模式运行")
+    def call_by_5g(self): #公有方法，可以在类外使用
+        if self.__current_voltage >= 1: #调用私有成员变量
+            print("5g通话已开启")
+        else: #当前电压不足1，无法开启5g通话
+            self.__keep_single_core() #访问私有方法，让CPU以单核模式运行，以节省电量
+            print("电量不足,无法使用5g通话,并已设置为单核运行省电")
+
+phone = Phone()
+phone.call_by_5g()
+
+phone = Phone() #实例化一个手机对象
+# phone.__current_voltage() # # 类对象无法访问私有成员
+print(phone.__current_voltage) # 类对象无法访问私有成员
+
+
+# 演示面向对象：继承的基础语法
+# 演示单继承
+class Phone:
+    IMET = None #序列号
+    producer = "HM" #厂商
+    def call_by_4g(self):
+        print("4g通话")
+class Phone2022(Phone): #Phone2022新类继承老类Phone
+    fice_id = "10001" #面部识别id
+    def call_by_5g(self):
+        print("2022年新功能:5g通话")
+phone = Phone2022()
+print(phone.producer)
+phone.call_by_4g()
+phone.call_by_5g()
+
+# 多继承
+# Python的类之间也支持多继承，即一个类，可以继承多个父类
+# 语法：class类名(父类1,父类2,父类3,...父类N):
+#           类内容体
+
+# 演示多继承
+class Phone:
+    IMET = None #序列号
+    producer = "ITCAST" #厂商
+    def call_by_4g(self):
+        print("4g通话")
+class NFCreader:
+    nfc_type = "第五代"
+    producer = "HM"
+    def read_card(self):
+        print("NFC读卡")
+    def write_card(self):
+        print("NFC写卡")
+class RemoteControl:
+    rc_type = "红外遥控"
+    def control(self):
+        print("红外遥控开启了")
+class MyPhone(Phone,NFCreader,RemoteControl):#继承的方法最开始的优先级高
+    pass#表示无内容
+
+my_phone = MyPhone()
+my_phone.call_by_4g()
+my_phone.read_card()
+my_phone.write_card()
+my_phone.control()
+
+print(my_phone.producer)#继承的方法最开始的优先级高
