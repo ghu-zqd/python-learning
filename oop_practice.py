@@ -65,3 +65,44 @@ for b in library:
     # 用三元运算符让输出更漂亮
     status = "已借出" if b.is_borrowed else "在馆可借"
     print(f"书名:《{b.title}》,作者:《{b.author}》,状态:《{status}》")
+
+
+# 魔术方法的演示
+# 演示python内置的各类魔术方法
+class Student:
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
+    #__str__魔术方法：类对象转变为字符串的行为 用途：把类对象转变为字符串，方便输出
+    def __str__(self):
+        return f"Student类对象,name{self.name},age{self.age}"
+    # __it__魔术方法：类对象进行比较的行为 用途：比较两个类对象大于还是小于
+
+    def __lt__(self,other):
+        return  self.age < other.age#这里比较的是两个数字，所有可以正常使用<号
+    
+    # __le__魔术方法：类对象进行比较的行为 用途：比较两个类对象大于等于还是小于等于
+    def __le__(self,other):
+        return  self.age <= other.age
+    
+    # __eq__魔术方法：类对象进行比较的行为 用途：比较两个类对象是否相等
+    def __eq__(self,other):
+        return self.age == other.age 
+    
+stu1 = Student("悦悦",18)
+print(stu1) #结果：Student类对象,name悦悦,age18
+print(str(stu1)) #结果：Student类对象,name悦悦,age18
+
+stu2 = Student("笨笨",15)
+stu3 = Student("吉吉",18)
+print(stu2 > stu3) #结果：False
+print(stu2 < stu3) #结果：True
+
+stu2 = Student("笨笨",15)
+stu3 = Student("吉吉",18)
+print(stu2 >= stu3) #结果：False
+print(stu2 <= stu3) #结果：True
+
+stu2 = Student("笨笨",15)
+stu3 = Student("吉吉",18)
+print(stu2 == stu3) #结果：False
